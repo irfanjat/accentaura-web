@@ -260,7 +260,7 @@ def train_and_evaluate_model(df=None):
         "class_report": cls_report,
         "dataset_source": "Speech Accent Archive (George Mason University)",
         "dataset_license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC-BY-NC-SA 4.0)",
-        "methodology": "No generative AI or STT text transcriptions used. Classification is acoustic, operating on 188-dimensional spectral & cepstral features."
+        "methodology": "No generative AI or STT text transcriptions used. Classification is acoustic, operating on 220-dimensional spectral & cepstral features."
     }
 
     with open(METRICS_PATH, "w") as f:

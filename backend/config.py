@@ -9,7 +9,7 @@ FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
 MODELS_DIR = os.path.join(BASE_DIR, "models")
 DATASET_DIR = os.path.join(BASE_DIR, "dataset")
 AUDIO_RAW_DIR = os.path.join(DATASET_DIR, "raw_audio")
-TEMP_UPLOAD_DIR = os.path.join(BASE_DIR, "temp_recordings")
+TEMP_UPLOAD_DIR = os.environ.get("ACCENTAURA_TEMP_DIR") or os.path.join(BASE_DIR, "temp_recordings")
 
 os.makedirs(MODELS_DIR, exist_ok=True)
 os.makedirs(DATASET_DIR, exist_ok=True)

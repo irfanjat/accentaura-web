@@ -84,7 +84,7 @@ class AccentClassifier:
         # 2. Segment audio into temporal speech windows (5-second windows)
         chunks = self.processor.split_into_windows(y, sr, window_sec=5.0, hop_sec=2.5)
 
-        # 3. Extract 188 features for each segment
+        # 3. Extract 220 features for each segment
         chunk_features = []
         for chunk in chunks:
             feats, _ = self.extractor.extract_features(chunk)
@@ -171,7 +171,7 @@ class AccentClassifier:
                 "model_name": self.metrics.get("model_name", "Support Vector Machine") if self.metrics else "SVM",
                 "dataset_source": "Speech Accent Archive (George Mason University)",
                 "dataset_license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC-BY-NC-SA 4.0)",
-                "methodology": "Acoustic ML classification using 188-dimensional MFCCs, spectral contrast, rolloff, and mel-filterbanks without speech-to-text text transcription or generative AI.",
+                "methodology": "Acoustic ML classification using 220-dimensional MFCCs, spectral contrast, rolloff, and mel-filterbanks without speech-to-text text transcription or generative AI.",
                 "dataset_accuracy_disclosure": f"{self.metrics.get('accuracy', 0.82)*100:.1f}% cross-validation accuracy on unseen speakers" if self.metrics else "Evaluated via StratifiedGroupKFold by speaker"
             }
         }
